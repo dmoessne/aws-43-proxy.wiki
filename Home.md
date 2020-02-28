@@ -437,7 +437,7 @@ publish: Internal
 
 -copy key to VM to be able to connect to proxy
 ~~~
-<laptop>$ $ scp -i ~/.ssh/dmoessne-key.pem ~/.ssh/dmoessne-key.pem ec2-user@ec2-<....>.eu-west-1.compute.amazonaws.com:~/.ssh/
+<laptop>$ scp -i ~/.ssh/dmoessne-key.pem ~/.ssh/dmoessne-key.pem ec2-user@ec2-<....>.eu-west-1.compute.amazonaws.com:~/.ssh/
 ~~~
 
 - connect to VM in priv subnet 
@@ -559,6 +559,7 @@ Cluster version is 4.3.1
 No updates available. You may force an upgrade to a specific release image, but doing so may not be supported and result in downtime or data loss.
 [ec2-user@ip-192-168-0-237 ~]$
 ~~~
+
 - if there is a error not able to reach the update server, check that you have configured both http and https proxy even if they are the same! (`oc edit proxy/cluster` - and then waitr some time until the config change has propagated through the cluster)
 
 
@@ -582,8 +583,9 @@ Updating to latest version 4.3.2
 ~~~
 
 - checking again later on:
-  - mind in between 4.3.3 has made it to the candidate channell ... 
-~~~~
+  - mind in between 4.3.3 has made it to the candidate channel ... 
+
+~~~
 [ec2-user@ip-192-168-0-237 ~]$ oc adm upgrade
 Cluster version is 4.3.2
 
@@ -595,6 +597,7 @@ VERSION IMAGE
 ~~~
 
 - check cluster is updated
+
 ~~~
 [ec2-user@ip-192-168-0-237 ~]$ oc get machineset -n openshift-machine-api 
 NAME                                   DESIRED   CURRENT   READY   AVAILABLE   AGE
