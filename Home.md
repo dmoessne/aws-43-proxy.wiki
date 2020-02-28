@@ -11,6 +11,22 @@
     - need to use proxy on bastion/proxy server
 - basis is [documentation](https://docs.openshift.com/container-platform/4.3/installing/installing_aws/installing-aws-private.html#installation-aws-config-yaml_installing-aws-private) and this [bug](https://bugzilla.redhat.com/show_bug.cgi?id=1796279)
 
+- current flaws found 
+  - https proxy needs to be set although being similar to http proxy and no cert
+    not setting https proxy will lead to an error when running `oc adm upgrade`
+    ~~~
+     warning: Cannot display available updates:
+      Reason: RemoteFailed
+      Message: Unable to retrieve available updates: Get https://api.openshift.com/api/upgrades_info/v1/graph?arch=amd64&channel=stable-4.3&id=efe7c267-48a0-42cf-a23c-89f2c31889f2&version=4.3.1: dial tcp 18.207.44.243:443: connect: connection timed out
+    ~~~
+
+   - additional endpoints need to be created and added to the private subnets 
+      - com.amazonaws.< region >.elasticloadbalancing
+      - com.amazonaws.< region >.ec2
+
+          at least the ec2 endpoint needs also be added to the security group bastion is in as otherwise this cannot communicate with AWS api and openshift-installer will stuck / aws cli will also not work
+
+
 - open topics
   - strip down proxy to be more restrictive
   - move from internet accessible bastion to vpn connected vpc 
