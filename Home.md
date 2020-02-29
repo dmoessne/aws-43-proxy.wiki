@@ -12,8 +12,8 @@
 - basis is [documentation](https://docs.openshift.com/container-platform/4.3/installing/installing_aws/installing-aws-private.html#installation-aws-config-yaml_installing-aws-private) and this [bug](https://bugzilla.redhat.com/show_bug.cgi?id=1796279)
 
 - current flaws found 
-  - https proxy needs to be set although being similar to http proxy and no cert
-    not setting https proxy will lead to an error when running `oc adm upgrade`
+  - https proxy needs to be set although being similar to http proxy and no cert.
+     Not setting https proxy will lead to an error when running `oc adm upgrade`
     ~~~
      warning: Cannot display available updates:
       Reason: RemoteFailed
